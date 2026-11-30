@@ -1,65 +1,29 @@
 # FreshmanFit
 
-Find internships that match your graduation year and field of interest.
+FreshmanFit is a Java terminal app that helps freshmen find internships in a small, curated dataset. Enter your graduation year and a field of interest to see matching listings and application links.
 
-**Status:** Planning stage. The MVP has not been implemented yet.
+## Run it
 
-## The Problem
+You need a Java JDK. This project was developed with JDK 25 and uses no external libraries.
 
-Students searching for internships have to check individual listings
-to see whether they match their graduation year and field of interest.
-This process can be time-consuming, especially for freshmen looking
-for opportunities open to them.
+```bash
+git clone https://github.com/alisher291/FreshmanFit.git
+cd FreshmanFit
+mkdir -p build
+javac -d build src/FreshmanFit.java
+java -cp build FreshmanFit
+```
 
-## How It Works — MVP Scope
+Run the app from the repository root so it can find `data/internships.csv`. Try `2030` and `Statistics` to see one matching listing. Field names are case-insensitive.
 
-The planned MVP will:
+## CSV format
 
-- Accept and validate the user's graduation year and field of interest.
-- Load internship listings from a prepared local CSV file.
-- Filter internships by both graduation year and field.
-- Display matching internships with company names and application
-  links, or a message if no matches are found.
+The file `data/internships.csv` starts with this header:
 
-![FreshmanFit system diagram](docs/Draw.io.png)
+```csv
+title,company,graduation_years,fields,application_url
+```
 
-## Tech Stack
+Use one row per internship. Separate the five columns with commas, and use semicolons to list multiple years or fields within a column. The current reader does not support commas inside a column value. Check the original posting for current availability and full eligibility requirements.
 
-- **Language:** Java.
-- **Interface:** Command line.
-- **Libraries:** Java standard library; no external dependencies.
-- **Data storage:** A local CSV file containing internship listings.
-- **Data access:** Local file reading; no external API is required.
-- **Development tools:** Java Development Kit and Git.
-
-## Setup
-
-A Java Development Kit will be required to compile and run the MVP.
-Compilation and setup instructions will be added and tested
-during implementation.
-
-## Usage
-
-Planned interaction:
-
-1. Enter an expected graduation year, such as 2030.
-2. Enter a field of interest, such as Software Engineering.
-3. View internship listings matching both criteria.
-
-## Roadmap
-
-These features are planned for after the MVP:
-
-- [ ] Save selected internships to a favorites list.
-- [ ] Sort matching internships by application deadline.
-- [ ] Add filters for location and remote work.
-- [ ] Export search results to a file.
-
-## Planning Documents
-
-- [Eisenhower Matrix (PDF)](docs/eisenhower-matrix.pdf.pdf)
-- [System diagram and editable source](docs/)
-
-## Author
-
-[Alisher Usmanov](https://github.com/alisher291)
+See [test cases](tests/README.md) for sample inputs and expected results.
