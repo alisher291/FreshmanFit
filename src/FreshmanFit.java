@@ -7,9 +7,7 @@ public class FreshmanFit {
         System.out.println("FreshmanFit helps freshmen find internships.");
 
         try {
-            int count = loadInternships("data/internships.csv").size();
-            System.out.println("Loaded " + count + " internships.");
-
+            ArrayList<String[]> internships = loadInternships("data/internships.csv");
             Scanner input = new Scanner(System.in);
 
             System.out.print("Graduation year: ");
@@ -25,6 +23,16 @@ public class FreshmanFit {
                 System.out.print("Enter a field of interest: ");
                 field = input.nextLine().trim();
             }
+
+            int matches = 0;
+            for (String[] internship : internships) {
+                boolean yearMatches = containsValue(internship[2], year);
+                boolean fieldMatches = containsValue(internship[3], field);
+                if (yearMatches && fieldMatches) {
+                    matches++;
+                }
+            }
+            System.out.println("Matching internships: " + matches);
         } catch (IOException e) {
             System.out.println("Could not read data/internships.csv");
         }
@@ -43,5 +51,14 @@ public class FreshmanFit {
             }
         }
         return rows;
+    }
+
+    static boolean containsValue(String cell, String answer) {
+        for (String value : cell.split(";")) {
+            if (value.trim().equalsIgnoreCase(answer)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
