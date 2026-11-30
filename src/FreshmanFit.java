@@ -30,9 +30,18 @@ public class FreshmanFit {
                 boolean fieldMatches = containsValue(internship[3], field);
                 if (yearMatches && fieldMatches) {
                     matches++;
+                    System.out.println();
+                    System.out.println(internship[0] + " — " + internship[1]);
+                    System.out.println("Apply: " + internship[4]);
                 }
             }
-            System.out.println("Matching internships: " + matches);
+
+            System.out.println();
+            if (matches == 0) {
+                System.out.println("No internships match your graduation year and field.");
+            } else {
+                System.out.println("Matching internships: " + matches);
+            }
         } catch (IOException e) {
             System.out.println("Could not read data/internships.csv");
         }
