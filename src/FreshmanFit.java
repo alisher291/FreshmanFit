@@ -70,10 +70,11 @@ public class FreshmanFit {
         ArrayList<String[]> rows = new ArrayList<>();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
-            reader.readLine(); // Skip the column names.
+            reader.readLine(); // The header isn't an internship, so it shouldn't be searched.
             String line;
             while ((line = reader.readLine()) != null) {
                 if (!line.isBlank()) {
+                    // Keep an empty final column so a row ending in a comma still has a link field.
                     rows.add(line.split(",", -1));
                 }
             }
@@ -82,6 +83,7 @@ public class FreshmanFit {
     }
 
     static boolean containsValue(String cell, String answer) {
+        // "statistics" should match "Statistics", but a partial entry like "Stat" shouldn't.
         for (String value : cell.split(";")) {
             if (value.trim().equalsIgnoreCase(answer)) {
                 return true;
@@ -91,6 +93,7 @@ public class FreshmanFit {
     }
 
     static void exportMatches(ArrayList<String[]> matches) throws IOException {
+        // Each export replaces the previous search. With no matches, only the header should remain.
         try (BufferedWriter writer = Files.newBufferedWriter(EXPORT_FILE)) {
             writer.write("title,company,graduation_years,fields,application_url");
             writer.newLine();
