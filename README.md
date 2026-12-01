@@ -15,6 +15,7 @@ java -cp build FreshmanFit
 ```
 Windows: You can run the commands above as written in Git Bash. If you’re using Command Prompt, use mkdir build instead of mkdir -p build.
 
+
 Run the app from the repository root so it can find `data/internships.csv`. Try `2030` and `Statistics` to see one matching listing. Field names are case-insensitive.
 
 ## CSV format
